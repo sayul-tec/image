@@ -1,0 +1,27 @@
+name: Build 32-bit EXE
+on: [push] # This triggers the build every time you upload code
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup 32-bit Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: 'x86' # <--- This is the magic part (32-bit)
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build EXE
+        run: pyinstaller --onefile your_script_name.py
+
+      - name: Upload Finished EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-32bit-app
+          path: dist/
